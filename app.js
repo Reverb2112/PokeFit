@@ -121,14 +121,14 @@ const PokemonAPI = {
     
     async loadAllPokemon() {
         const cached = Storage.load('allPokemon');
-        if (cached && cached.length === 807) {
+        if (cached && cached.length === 649) {
             return cached;
         }
-        
+
         // Load Pokemon in batches
         const pokemon = [];
         const batchSize = 50;
-        const totalPokemon = 807; // Gen 1-7
+        const totalPokemon = 649; // Gen 1-5
         
         for (let i = 1; i <= totalPokemon; i += batchSize) {
             const batch = [];
@@ -242,7 +242,7 @@ const UserProgress = {
             // Unlock a random Pokemon
             const availablePokemon = AppState.allPokemon
                 .filter(p => !progress.unlockedPokemonIds.includes(p.id))
-                .filter(p => p.id <= 807); // Only Gen 1-7
+                .filter(p => p.id <= 649); // Only Gen 1-5
             
             if (availablePokemon.length > 0) {
                 const randomPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
@@ -322,8 +322,8 @@ const UI = {
         document.getElementById('total-workouts').textContent = progress.totalWorkouts;
         document.getElementById('current-streak').textContent = progress.currentStreak;
         document.getElementById('unlocked-pokemon').textContent = progress.unlockedPokemonIds.length;
-        document.getElementById('completion-percentage').textContent = 
-            `${Math.round((progress.unlockedPokemonIds.length / 807) * 100)}%`;
+        document.getElementById('completion-percentage').textContent =
+            `${Math.round((progress.unlockedPokemonIds.length / 649) * 100)}%`;
         
         // Render buddy card
         this.renderBuddyCard();
@@ -468,15 +468,15 @@ const UI = {
         const container = document.getElementById('pokemon-grid');
         
         // Update progress display
-        document.getElementById('pokedex-count').textContent = 
-            `CAUGHT: ${progress.unlockedPokemonIds.length}/807`;
-        document.getElementById('pokedex-percentage').textContent = 
-            `${Math.round((progress.unlockedPokemonIds.length / 807) * 100)}%`;
-        document.getElementById('pokedex-progress-fill').style.width = 
-            `${(progress.unlockedPokemonIds.length / 807) * 100}%`;
-        
+        document.getElementById('pokedex-count').textContent =
+            `CAUGHT: ${progress.unlockedPokemonIds.length}/649`;
+        document.getElementById('pokedex-percentage').textContent =
+            `${Math.round((progress.unlockedPokemonIds.length / 649) * 100)}%`;
+        document.getElementById('pokedex-progress-fill').style.width =
+            `${(progress.unlockedPokemonIds.length / 649) * 100}%`;
+
         // Filter Pokemon
-        let filteredPokemon = AppState.allPokemon.filter(p => p.id <= 807);
+        let filteredPokemon = AppState.allPokemon.filter(p => p.id <= 649);
         
         if (region) {
             const regionRanges = {
@@ -484,9 +484,7 @@ const UI = {
                 '2': [152, 251],
                 '3': [252, 386],
                 '4': [387, 493],
-                '5': [494, 649],
-                '6': [650, 721],
-                '7': [722, 807]
+                '5': [494, 649]
             };
             const [start, end] = regionRanges[region];
             filteredPokemon = filteredPokemon.filter(p => p.id >= start && p.id <= end);
